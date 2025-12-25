@@ -1,6 +1,7 @@
 import os
 from dotenv import load_dotenv
 import argparse
+from prompts import system_prompt
 
 parser = argparse.ArgumentParser(description="Chatbot")
 parser.add_argument("user_prompt", type=str, help="User prompt")
@@ -22,7 +23,10 @@ messages = [types.Content(role="user", parts=[types.Part(text=args.user_prompt)]
 client = genai.Client(api_key=api_key)
 
 
-resp = client.models.generate_content(model='gemini-2.5-flash', contents=messages)
+resp = client.models.generate_content(
+    model='gemini-2.5-flash', 
+    contents=messages,
+    config=types.GenerateContentConfig(system_instructions=system_prompt))
 
 if resp.usage_metadata is not None and args.verbose:
     prompt = resp.usage_metadata.prompt_token_count
