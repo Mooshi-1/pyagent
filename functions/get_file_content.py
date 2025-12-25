@@ -27,4 +27,4 @@ def get_file_content(working_directory, file_path) -> str:
         return file_content_string
 
     except Exception as e:
-        return f'error during content checks {file_path}: {e}'
+        return f'Error: during content checks {file_path}: {e}'
