@@ -22,7 +22,7 @@ client = genai.Client(api_key=api_key)
 resp = client.models.generate_content(
     model='gemini-2.5-flash', 
     contents=messages,
-    config=types.GenerateContentConfig(system_instructions=system_prompt))
+    config=types.GenerateContentConfig(system_instruction=system_prompt))
 
 if resp.usage_metadata is not None and args.verbose:
     prompt = resp.usage_metadata.prompt_token_count
