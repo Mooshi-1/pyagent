@@ -4,7 +4,7 @@ import argparse
 from prompts import system_prompt
 from google import genai
 from google.genai import types
-from call_function import available_functions
+from call_function import available_functions, call_function
 
 parser = argparse.ArgumentParser(description="Chatbot")
 parser.add_argument("user_prompt", type=str, help="User prompt")
@@ -29,7 +29,6 @@ if resp.usage_metadata is not None and args.verbose:
     prompt = resp.usage_metadata.prompt_token_count
     candidate = resp.usage_metadata.candidates_token_count
     print(f"User prompt: {messages}")
-
     print(f"Prompt tokens: {prompt}")
     print(f"Response tokens: {candidate}")
 
@@ -39,3 +38,21 @@ print(resp.text)
 if resp.function_calls:
     for func in resp.function_calls:
         print(f"Calling function: {func.name}({func.args})")
+
+        function_call_result = call_function(func, args.verbose)
+
+        if not function_call_result.parts:
+            raise ValueError("call func .parts is empty")
+        
+        function_response = function_call_result.parts[0].function_response
+        if not function_response:
+            raise ValueError("response is empty")
+        
+        result = function_response.response 
+        if not result:
+            raise ValueError("result is empty")
+        
+        parts_result = function_call_result.parts[0]
+
+        if args.verbose:
+            print(f"-> {result}")
